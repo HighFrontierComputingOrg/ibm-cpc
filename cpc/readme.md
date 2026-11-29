@@ -33,3 +33,11 @@ The [`msc/`](msc/) subfolder contains exploratory Python examples for repeated
 complex squaring and matrix inversion, with a local guide in
 [`msc/readme.md`](msc/readme.md). These are numerical demonstrations, not
 components of the CPC emulator.
+
+## Links
+
+https://ed-thelen.org/comp-hist/IBM-604.html 
+
+https://nzeldes.com/article/pluggableunits/ 
+
+https://www.piercefuller.com/collect/ibmpu/index.html 
