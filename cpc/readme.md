@@ -83,6 +83,10 @@ manual's machine architecture, card path, arithmetic, controls, and
 capabilities. It is supplementary reference material and does not revise the
 broader POC.
 
+[`cpc-linear-algebra-proposal.md`](cpc-linear-algebra-proposal.md) proposes a
+larger, card- and storage-constrained simulator for the RAND PFI simplex and
+Humble Oil ADI workloads. It is a design proposal, not implemented behavior.
+
 The POC deliberately excludes low-level hardware timing, a graphical
 plugboard, complete physical card encoding, and claims of exact historical
 equivalence. The broader POC remains a design document; the small runnable
