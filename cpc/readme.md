@@ -7,25 +7,35 @@ small behavioral model.
 
 ## Historical references
 
+- [`cpc-604-manual.pdf`](cpc-604-manual.pdf) — *Principles of Operation:
+  Electronic Calculating Punch, Type 604* (Form 22-J279-2), the detailed
+  operating manual summarized in the companion Type 604 notes.
 - [`cpc-overview.pdf`](cpc-overview.pdf) — a 1951 overview of the CPC.
 - [`cpc-principles.pdf`](cpc-principles.pdf) — the 1954 *Principles of
-  Operation* manual, the main reference for the proposed model.
+  Operation* manual for a separate Model A1 configuration using Types
+  412–418, 605, 527, and 941; it is not the hardware reference for the Type
+  604.
 
-The manuals describe the historical machine, while the POC design note uses
-them to identify which behaviors a small teaching model might represent.
+These sources describe different historical configurations. The broader CPC
+POC follows the 1951 overview and the 1954 Model A1 manual; the Type 604 manual
+is covered separately in its companion notes.
 
 ## CPC environment proof-of-concept design
 
 [`cpc-environment-poc.md`](cpc-environment-poc.md) proposes a minimal Python
-behavioral model centered on the separate control panel, decimal calculator,
-card reader, and 941 storage unit. It outlines a staged card-processing
-workflow, a small multiply-and-print demonstration, execution tracing,
-error handling, and a test plan.
+behavioral model of the broader CPC environment, based on the 1951 overview
+and the 1954 Model A1 manual. Its 412/605/941 design scope is distinct from
+the Type 604 manual.
 
-The proposal deliberately excludes low-level hardware timing, a graphical
+[`cpc-604-manual.md`](cpc-604-manual.md) separately summarizes the Type 604
+manual's machine architecture, card path, arithmetic, controls, and
+capabilities. It is supplementary reference material and does not revise the
+broader POC.
+
+The POC deliberately excludes low-level hardware timing, a graphical
 plugboard, complete physical card encoding, and claims of exact historical
-equivalence. It is a design document only; the proposed environment modules and
-examples have not been built.
+equivalence. It is a design document only; the proposed environment modules
+and examples have not been built.
 
 ## `msc/` numerical examples
 
