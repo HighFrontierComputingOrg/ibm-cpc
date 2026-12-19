@@ -1,10 +1,43 @@
 # IBM CPC
 
 This repository explores the numerical methods and computing history around
-the IBM Card-Programmed Electronic Calculator (CPC). Its examples are small
+the IBM Card-Programmed Electronic Calculator. Its examples are small
 enough to inspect and run, but illustrate important ideas in linear algebra:
 optimizing a constrained plan, solving a grid equation iteratively, and
 seeing how finite-precision arithmetic affects a calculation.
+
+The CPC's absence from most retrocomputing environments is surprising given
+its influence. IBM shipped more than 5,000 604 units, while the CPC connected
+the 604 with a 402/407 accounting machine, 521/527 punch, and relay memory
+boxes. The resulting hybrid taught scientific and aerospace computing
+electronic calculation before the IBM 701 or 650 arrived. Yet 604 and CPC
+behavioral environments remain almost absent, despite easily available
+650, 7090, and 1401 environments.
+
+Several features make this different from typical stored-program machine
+preservation:
+
+- **Plugboard configuration.** A 604 program is a physical net of jumper wires
+  across 60 control-panel steps. CPC configurations extend across multiple
+  synchronized panels and interconnected machines, including wiring for
+  column splits, X-punch signs, and digit selectors. A usable environment
+  therefore needs a clear declarative representation or interface for
+  plugboard netlists, not just arithmetic and machine-state behavior.
+- **No standardized software archive.** 604 and CPC setups were often
+  site-specific unit-record decks tied to custom wiring. Famous floating-point
+  decks from Northrop, Douglas Aircraft, Los Alamos, RAND, and elsewhere depended
+  on local panel configurations rather than a shared instruction set or
+  operating system.
+- **Hybrid, timed behavior.** Card feed, punching, checking, and 604
+  calculation interact across electromechanical timing. A faithful
+  environment must model card-cycle synchronization, BCD calculation,
+  asynchronous parallel operation, relays, interlocks, half-adjustment, and
+  program-step suppression.
+- **A niche between eras.** The plugboard-plus-electronic-calculator era
+  occupies the transition between mechanical calculators and stored-program
+  mainframes. It has attracted fewer preservation enthusiasts than either
+  group, despite a brief but consequential existence in the late 1940s and
+  early 1950s.
 
 The projects are related by their historical setting, not by a single
 software application. The Simplex and grid examples are independent
