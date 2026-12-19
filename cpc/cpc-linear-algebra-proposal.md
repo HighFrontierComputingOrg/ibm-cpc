@@ -124,7 +124,8 @@ workload.
 
 The current [simplex solver](../simplex/simplex.py) is a dense tableau
 implementation. The eta/FTRAN/BTRAN examples in
-[`simplex/1968-alp/readme.md`](../simplex/1968-alp/readme.md) offer algorithmic
+[`simplex/pfi-1968-alp-octave/readme.md`](../simplex/pfi-1968-alp-octave/readme.md)
+and its [Python counterpart](../simplex/pfi-1968-alp-python/) offer algorithmic
 prior art, but their tape is represented in memory rather than as a physical
 card deck.
 

@@ -26,6 +26,8 @@ product limits, and profit per barrel. Keep the entries in the same order as
 their names. Product limits are maximums, not required production amounts.
 
 For a step-by-step view of the algorithm, run the Octave programs
-[smpl1.m](1968-alp/smpl1.m) through [smpl6.m](1968-alp/smpl6.m). Each adds
-another part of the simplex procedure, from updating the full tableau to
-pricing and choosing the leaving variable.
+[smpl1.m](pfi-1968-alp-octave/smpl1.m) through
+[smpl6.m](pfi-1968-alp-octave/smpl6.m), or explore the corresponding
+[Python versions](pfi-1968-alp-python/). Each adds another part of the simplex
+procedure, from updating the full tableau to pricing and choosing the leaving
+variable.

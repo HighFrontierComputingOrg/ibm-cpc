@@ -1,16 +1,31 @@
 # Simplex
 
-Run any example from the repository root with Octave, for example:
+Run any original example from the repository root with Octave, for example:
 
 ```sh
-octave simplex/smpl1.m
+octave simplex/pfi-1968-alp-octave/smpl1.m
 ```
 
 Replace `smpl1.m` with any of `smpl2.m` through `smpl6.m` to run the other examples.
 
+The clean Python versions live in their own folder. Run one from the repository
+root with the project environment:
+
+```sh
+.venv/bin/python simplex/pfi-1968-alp-python/smpl1.py
+```
+
+Replace `smpl1.py` with any of `smpl2.py` through `smpl6.py` to run the other
+stages. Run the focused pytest suite with:
+
+```sh
+.venv/bin/python -m pytest -q simplex/pfi-1968-alp-python
+```
+
 For detailed notes on the source material, worked model, pivot rules,
 product-form inverse, FTRAN, BTRAN, and sparse reinversion, see
-[alp/readme.md](alp/readme.md). The photographed source pages are indexed there.
+[the ALP notes below](#alp-notes-simplex-and-product-form-inverse). The
+photographed source pages are indexed there.
 
 ## SMPL1: Original Simplex
 
@@ -344,16 +359,17 @@ not change the mathematical goal of applying the current basis inverse.
 
 ## 9. Connection to the examples in this repository
 
-The `smpl*.m` programs gradually implement the ideas summarized above:
+The Octave and Python `smpl*` programs gradually implement the ideas
+summarized above:
 
-| Program | Focus |
-|---|---|
-| [`smpl1.m`](../smpl1.m) | Update the complete tableau at each pivot |
-| [`smpl2.m`](../smpl2.m) | Keep the original tableau and update the right-hand side using an explicit inverse |
-| [`smpl3.m`](../smpl3.m) | Store pivot and eta data, then perform forward column transforms |
-| [`smpl4.m`](../smpl4.m) | Add backward row transformation for pricing |
-| [`smpl5.m`](../smpl5.m) | Use prices to choose an entering column |
-| [`smpl6.m`](../smpl6.m) | Add a ratio test to choose the leaving row |
+| Focus | Octave | Python |
+|---|---|---|
+| Update the complete tableau at each pivot | [`smpl1.m`](smpl1.m) | [`smpl1.py`](../pfi-1968-alp-python/smpl1.py) |
+| Keep the original tableau and update the right-hand side using an explicit inverse | [`smpl2.m`](smpl2.m) | [`smpl2.py`](../pfi-1968-alp-python/smpl2.py) |
+| Store pivot and eta data, then perform forward column transforms | [`smpl3.m`](smpl3.m) | [`smpl3.py`](../pfi-1968-alp-python/smpl3.py) |
+| Add backward row transformation for pricing | [`smpl4.m`](smpl4.m) | [`smpl4.py`](../pfi-1968-alp-python/smpl4.py) |
+| Use prices to choose an entering column | [`smpl5.m`](smpl5.m) | [`smpl5.py`](../pfi-1968-alp-python/smpl5.py) |
+| Add a ratio test to choose the leaving row | [`smpl6.m`](smpl6.m) | [`smpl6.py`](../pfi-1968-alp-python/smpl6.py) |
 
 The progression isolates the mechanics: first verify pivots in a full
 tableau, then separate the basis transformation, record its factors, use
