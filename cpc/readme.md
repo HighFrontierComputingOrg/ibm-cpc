@@ -20,6 +20,57 @@ These sources describe different historical configurations. The broader CPC
 POC follows the 1951 overview and the 1954 Model A1 manual; the Type 604 manual
 is covered separately in its companion notes.
 
+## A quick conceptual demo
+
+Imagine one card with two fields, `A = 12.50` and `B = 4.00`, wired for a
+multiplication:
+
+```text
+       Card: A=12.50, B=4.00
+                  |
+                  v
+       +----------------------+
+       | 412 staged card read | <--- control/selectors, then factor fields
+       +----------------------+
+                  |
+                  v
+       +----------------------+       Plugboard panels
+       | 605 factor storage   | <----- choose transfers and program steps
+       | 605 counter          |
+       +----------------------+
+                  |
+             A x B = 50.00
+                  |
+                  v
+          Configured output
+          (print or punch)
+```
+
+In short: the card supplies values, the wired panel supplies the sequence,
+and the 605 counter holds the calculation result. The trace might read:
+
+```text
+card=17  stage=READ_CONTROLS
+card=17  stage=READ_FACTORS  A=12.50 B=4.00
+card=17  level=2 exit=A      op=MULTIPLY counter=50.00
+card=17  stage=READOUT       result=50.00
+```
+
+This is just a sketch of the POC's first vertical slice—not a claim about
+physical timing or a complete card layout. 941 storage and multi-card
+processing can come later.
+
+Run the working sketch with:
+
+```sh
+python3 cpc/demo.py
+```
+
+The script uses the sample card above and prints the trace and result. Its
+two-decimal output is specific to this sketch, not a universal CPC scale.
+Install the test extra with `python3 -m pip install -e '.[test]'`, then run
+the focused tests with `python3 -m pytest -q`.
+
 ## CPC environment proof-of-concept design
 
 [`cpc-environment-poc.md`](cpc-environment-poc.md) proposes a minimal Python
@@ -34,8 +85,9 @@ broader POC.
 
 The POC deliberately excludes low-level hardware timing, a graphical
 plugboard, complete physical card encoding, and claims of exact historical
-equivalence. It is a design document only; the proposed environment modules
-and examples have not been built.
+equivalence. The broader POC remains a design document; the small runnable
+script demonstrates only the one-card multiply slice, while the proposed full
+machine modules and examples have not been built.
 
 ## `msc/` numerical examples
 
