@@ -38,20 +38,26 @@ The converged interior values are approximately:
 0.155  0.205  0.155
 ```
 
-## 1955-inspired corner-flow reconstruction
+## Reconstructed CPC corner-flow problem
 
-Douglas and Peaceman's [1955 paper](https://doi.org/10.1002/aic.690010421)
-describes three two-dimensional heat-flow examples, including flow around a
-corner. Its accessible abstract does not provide the numerical grid or data,
-so this is a small reconstruction of that problem type, not a reproduction of
-the published example.
+Figure 6 on page 116 of [Peaceman's 1990 retrospective](1990-peaceman.pdf#page=11)
+shows the steady heat-flow-around-a-corner problem that Douglas and Peaceman
+ran on the CPC. Their [1955 paper](https://doi.org/10.1002/aic.690010421)
+describes this class of two-dimensional heat-flow examples.
 
-The model uses a four-by-four L-shaped set of active nodes (12 unknowns), with
-the top boundary held at 1 and the other boundaries held at 0. Each ADI step
-solves horizontal and vertical tridiagonal line systems; iterations continue
-until the active values stop changing. This is a steady Laplace problem
-approached through diffusion steps, chosen for a compact, hand-checkable
-comparison with the PFI example.
+The reconstruction uses the figure's nine-by-nine lattice, including
+boundary/ghost locations. Its seven-by-seven interior has 45 active points:
+the top two rows contain five points each, and the remaining five rows contain
+seven. Temperature is 1 along the top boundary and 0 along the right; the
+other exterior and re-entrant boundaries are no-flow. The longest line has
+seven active points plus its fixed boundary point, matching Peaceman's
+eight-point line-length note.
+
+The geometry and boundary conditions follow the figure, but the zero initial
+guess and single ADI step parameter are reconstruction choices, not claimed
+original inputs or a reproduction of the published numerical output. Each
+iteration solves horizontal and vertical tridiagonal line systems until the
+active values converge.
 
 From the repository root:
 
