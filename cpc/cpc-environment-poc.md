@@ -1,8 +1,8 @@
-# CPC Emulator: Minimal Python POC Design
+# CPC Environment: Minimal Python POC Design
 
 ## Goal
 
-Build a small, inspectable emulator that demonstrates the defining workflow
+Build a small, inspectable CPC environment that demonstrates the defining workflow
 of the IBM Card-Programmed Electronic Calculator (CPC): an externally
 configured control panel directs a decimal arithmetic unit, data moves through
 numbered storage, and cards provide input and output.
@@ -64,7 +64,7 @@ page numbers.
   quotient.
 - **There are different speeds.** Card and electromechanical operations are
   much slower than the electronic arithmetic. The POC should expose this
-  distinction conceptually, without trying to emulate physical timing.
+  distinction conceptually, without trying to reproduce physical timing.
 
 The manuals describe substantially more hardware than this POC will model:
 hundreds of panel hubs, specialized storage units, arithmetic timing
@@ -102,7 +102,7 @@ should not be mistaken for implemented behavior.
 
 ## Proposed architecture
 
-Keep the emulator split into a small number of parts:
+Keep the CPC environment split into a small number of parts:
 
 | Part | Responsibility |
 |---|---|
@@ -208,7 +208,7 @@ multiply them, and write the result:
 
 Then add a multi-card version with bounded program repeat and 941 register
 read-in/read-out. This tests sequencing and storage channels without needing
-a full card-image emulator.
+a full physical card-image model.
 
 ## Observable execution
 

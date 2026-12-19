@@ -8,8 +8,8 @@ seeing how finite-precision arithmetic affects a calculation.
 
 The projects are related by their historical setting, not by a single
 software application. The Simplex and grid examples are independent
-demonstrations; the CPC emulator is a design proposal, not a working
-emulator. Historical papers, manuals, transcriptions, and scans are kept
+demonstrations; the CPC environment is a design proposal, not an implemented
+environment. Historical papers, manuals, transcriptions, and scans are kept
 alongside the code so the examples can be compared with their sources. For
 background on the machine, see the [Columbia IBM CPC history
 page](https://www.columbia.edu/cu/computinghistory/cpc.html).
@@ -85,13 +85,13 @@ experiments. Repeated complex squaring shows how a tiny difference in the
 starting value becomes visible through repeated arithmetic. Matrix inversion
 and iterative improvement use a Hilbert matrix to make finite-precision
 error—and the effect of refining a computed solution—easier to observe.
-These are standalone numerical examples, not components of the emulator
+These are standalone numerical examples, not components of the CPC environment
 proposal.
 
-### CPC emulator proof of concept
+### CPC environment proof of concept
 
 The [CPC folder](cpc/) contains historical machine manuals and a
-[proof-of-concept design](cpc/cpc-emulator-poc.md) for a small behavioral
+[proof-of-concept design](cpc/cpc-environment-poc.md) for a small behavioral
 model. The proposal focuses on the CPC's card-driven workflow, decimal
 arithmetic, control panel, and storage. It is not implemented, and does not
 aim to reproduce the complete machine or its timing.
