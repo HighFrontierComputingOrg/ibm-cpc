@@ -37,3 +37,25 @@ The converged interior values are approximately:
 0.416  0.509  0.416
 0.155  0.205  0.155
 ```
+
+## 1955-inspired corner-flow reconstruction
+
+Douglas and Peaceman's [1955 paper](https://doi.org/10.1002/aic.690010421)
+describes three two-dimensional heat-flow examples, including flow around a
+corner. Its accessible abstract does not provide the numerical grid or data,
+so this is a small reconstruction of that problem type, not a reproduction of
+the published example.
+
+The model uses a four-by-four L-shaped set of active nodes (12 unknowns), with
+the top boundary held at 1 and the other boundaries held at 0. Each ADI step
+solves horizontal and vertical tridiagonal line systems; iterations continue
+until the active values stop changing. This is a steady Laplace problem
+approached through diffusion steps, chosen for a compact, hand-checkable
+comparison with the PFI example.
+
+From the repository root:
+
+```sh
+.venv/bin/python -m adi.corner_flow_reconstruction
+.venv/bin/python -m pytest -q adi/test_corner_flow_reconstruction.py
+```
