@@ -7,7 +7,7 @@ small behavioral model.
 
 ## Historical references
 
-- [`cpc-604-manual.pdf`](cpc-604-manual.pdf) — *Principles of Operation:
+- [`604-manual.pdf`](604-manual.pdf) — *Principles of Operation:
   Electronic Calculating Punch, Type 604* (Form 22-J279-2), the detailed
   operating manual summarized in the companion Type 604 notes.
 - [`cpc-overview.pdf`](cpc-overview.pdf) — a 1951 overview of the CPC.
@@ -27,7 +27,7 @@ behavioral model of the broader CPC environment, based on the 1951 overview
 and the 1954 Model A1 manual. Its 412/605/941 design scope is distinct from
 the Type 604 manual.
 
-[`cpc-604-manual.md`](cpc-604-manual.md) separately summarizes the Type 604
+[`605-vs-604.md`](605-vs-604.md) separately summarizes the Type 604
 manual's machine architecture, card path, arithmetic, controls, and
 capabilities. It is supplementary reference material and does not revise the
 broader POC.
