@@ -5,8 +5,8 @@
 This proposal narrows the first CPC linear-algebra simulator to two concrete,
 small teaching problems:
 
-- The staged product form of the inverse (PFI) simplex example, using its
-  Python port as a numerical reference.
+- A PFI version of Symonds's maximum-profit refinery running-plan problem,
+  guided by the existing staged PFI examples.
 - The reconstructed CPC heat-flow-around-a-corner ADI example shown in
   Figure 6 of Peaceman's 1990 retrospective.
 
@@ -14,14 +14,16 @@ The existing [one-card multiplication demo](demo.py) should remain the
 introductory example. Use the Feynman algebra problem as a core iterative
 arithmetic smoke test before running the two main workloads. PFI and ADI would
 be separate programs running on a shared CPC execution and card-handling
-model, not general-purpose PFI and reservoir simulators. The PFI data are a
-book example, not a claim to reproduce RAND's original cards or program. The
-ADI example reconstructs the CPC problem's geometry and boundary conditions;
-its chosen initial state and iteration parameter are not presented as original
-inputs.
+model, not general-purpose PFI and reservoir simulators. The Symonds refinery
+data are a book example, not a claim to reproduce RAND's original cards or
+program. The ADI example reconstructs the CPC problem's geometry and boundary
+conditions; its chosen initial state and iteration parameter are not presented
+as original inputs.
 This proposal concerns the CPC configuration described by the 412/418, 605,
 527, and 941 references—not the separate Type 604 and 521 machine in
 [`605-vs-604.md`](605-vs-604.md).
+The accompanying [user-experience investigation](cpc-linear-algebra-ux-investigation.md)
+considers how to make the two workloads approachable as learning experiences.
 
 ## Scope change
 
@@ -33,20 +35,25 @@ reversal, and operator-controlled pass boundaries. That is a substantial
 scope increase, so it should be introduced in layers rather than folded into
 the current multiply demo.
 
+The two workloads also tell a coherent oil-industry story: the ADI example
+represents an upstream reservoir-related heat-flow calculation, while the
+PFI example would apply linear programming to downstream refinery planning.
+They are separate problems, not a coupled simulation.
+
 | POC area | Proposed effect |
 |---|---|
 | Machine configuration | Keep installation profiles distinct, but model only the profile details needed by these two examples first. |
 | Working storage | Model addressed devices and their capacities, not a single unlimited host-language matrix or a flat pool of interchangeable words. |
 | Card I/O | Promote cards, decks, stackers, readers, and sort/reverse/reload operations to explicit machine objects. |
 | Program control | Restrict workload behavior to configured panel actions and observable selector/branch signals. |
-| Algorithms | Implement the fixed PFI pivot sequence and the reconstructed corner-flow ADI problem; defer general-purpose solvers. |
+| Algorithms | Implement PFI for the Symonds refinery running plan and the reconstructed corner-flow ADI problem; defer general-purpose solvers. |
 | Operations | Add card/pass counts and explicit operator steps first; make timing and mechanical faults optional, profile-driven layers. |
 
 ## Initial reference problems
 
 | Workload | Reference problem | Scale and known behavior |
 |---|---|---|
-| PFI simplex | [Python stages](../simplex/pfi-python/) and [source notes](../simplex/pfi-octave/readme.md) | Five tableau rows, ten variables, four pivots. The six stages progress from full-tableau updates to eta-tape FTRAN/BTRAN, pricing, and a ratio test. |
+| PFI simplex | [Symonds refinery model](../simplex/readme.md#simplex-and-refinery-modeling) and [tableau implementation](../simplex/simplex.py) | Five refinery operations, four crude-supply constraints, and four product limits. The existing tableau solver reports about $67,833 weekly profit; the PFI formulation is to be derived and compared against it. |
 | ADI heat flow | [Corner-flow reconstruction](../adi/corner_flow_reconstruction.py) and [ADI notes](../adi/readme.md#reconstructed-cpc-corner-flow-problem) | A 9×9 lattice including boundary/ghost locations, 45 active points, a maximum eight-point line, temperature 1 on top, temperature 0 on the right, and no-flow boundaries elsewhere. |
 
 The ADI geometry and boundary types come from Figure 6 on page 116 of
@@ -69,7 +76,7 @@ workload or a requirement to support general complex arithmetic.
 
 ```text
        9x9 corner-flow ADI workload          PFI workload
-           row/column sweeps             four simplex pivots
+           row/column sweeps          refinery operation planning
                     \                              /
                      +---- CPC program signals ---+
                                   |
@@ -107,9 +114,10 @@ Possible core concepts:
 The simulator implementation may use ordinary Python iteration to feed cards
 through a device. The constraint is that an algorithm workload must not
 silently bypass the device model by looping over an in-memory 2D array. The
-Python PFI and ADI implementations remain unconstrained reference oracles for
-tests and comparisons; the simulated workloads must read and write through
-their modeled devices.
+Python ADI reconstruction and tableau-based Symonds solver remain
+unconstrained numerical references; the existing staged widget-PFI code is an
+algorithm reference, not the refinery model. The simulated workloads must
+read and write through their modeled devices.
 
 ## Workload sketches
 
@@ -144,35 +152,43 @@ execution engine.
 
 ### PFI simplex problem
 
-Use the staged PFI example as the fixed input: a five-row tableau with ten
-variables and four pivots. Represent its original coefficients as an
-immutable input deck. Each pivot appends an eta record (pivot row/value and
-eta entries) to an inverse deck; do not materialize the full basis inverse in
-the simulated workload.
+Use Symonds's maximum-profit refinery running plan as the fixed model. It
+chooses among five crude operations, subject to four crude-supply constraints
+and four product limits. In a standard-form representation, the five
+operation variables plus eight slack variables give thirteen variables and
+eight constraint rows. Keep the original constraint coefficients as an
+immutable input deck and represent basis changes as eta records; do not
+materialize the full basis inverse in the simulated workload.
 
 - **FTRAN** streams the eta deck in forward pivot order to transform a column.
 - **BTRAN** applies the transposed eta operations in reverse pivot order to
-  compute pricing information.
+  compute pricing information for the refinery operations.
+- Use those prices to select an improving operation, then use the transformed
+  direction and ratio test to find the limiting crude supply or product
+  target.
 - A physical deck-flip event can implement the reverse pass, but whether a
   particular historical setup could reuse cards without repunching is
   unresolved and must not be inferred from the mathematics alone.
-- Track the four pivots, eta-deck growth, number of passes, arithmetic work,
-  and numerical drift. Keep reinversion and inspection policies out of the
-  initial workload until the source supports them.
+- Track the selected operations, basis changes, eta-deck growth, number of
+  passes, arithmetic work, and numerical drift. Derive and document the
+  refinery model's pivot sequence rather than carrying over the widget
+  example's four pivots or bound-variable rules.
 
 The current [simplex solver](../simplex/simplex.py) is a dense tableau
-implementation. The [staged Python PFI example](../simplex/pfi-python/) is
-the numerical reference for the selected workload, but its eta tape is
-represented in memory rather than as a physical card deck.
+implementation of the refinery model and provides the initial numerical
+reference; its tableau updates are not a PFI implementation. The existing
+[staged Python PFI examples](../simplex/pfi-python/) use a separate
+widget-production model. They can inform the PFI algorithm and staged
+explanations, but their inputs and outputs are not the refinery reference.
 
 ## Suggested implementation order
 
 1. **Keep the present demo stable and add the smoke test.** Treat the one-card
    multiply trace as the introductory example, then use Feynman's algebra
    problem to check iterative arithmetic before the main workloads.
-2. **Freeze the two reference cases.** Record the Python PFI stage outputs
-   and the ADI reconstruction's grid, boundary conditions, and converged
-   solution. Preserve the ADI reconstruction caveat.
+2. **Freeze the two reference cases.** Record the Symonds refinery data and
+   tableau solution, along with the ADI reconstruction's grid, boundary
+   conditions, and converged solution. Preserve the ADI reconstruction caveat.
 3. **Build only the required deterministic deck layer.** Add sequential
    input, punched output, sorting/reversal, reload, pass counts, and operator
    pause/resume states. Do not add random jams yet.
@@ -182,9 +198,9 @@ represented in memory rather than as a physical card deck.
 5. **Implement the corner-flow ADI workload.** Exercise its 9×9 lattice,
    eight-point line limit, no-flow boundaries, row-to-column reordering, and
    convergence check. Compare against the Python reconstruction.
-6. **Implement the PFI workload.** Walk through the four pivots, eta-deck
-   growth, FTRAN/BTRAN order, pricing, and ratio test. Compare each stage with
-   the Python port.
+6. **Implement the PFI workload.** Walk through the refinery pivots, eta-deck
+   growth, FTRAN/BTRAN order, pricing, and ratio test. Compare the final plan
+   and profit with the tableau-based refinery solver.
 7. **Add operational friction.** Introduce operator time estimates and
    deterministic, opt-in jams, misordered cards, and checkpoint recovery.
    General reservoir models and arbitrary simplex problems remain later work.
@@ -200,9 +216,9 @@ Before calling the simulator historically faithful, resolve these points:
 - The selected ADI figure's longest line is eight points. The separate
   14×14 square-grid run is a different historical case; do not use it to set
   this workload's dimensions or memory claims.
-- The PFI example provides algorithmic reference outputs, but does not by
-  itself establish the physical RAND card layout or exact CPC operations for
-  this workload.
+- The Symonds refinery model and its tableau solution establish a downstream
+  application and mathematical reference, but not the physical RAND card
+  layout or exact CPC operations for a PFI implementation.
 - The 1990 retrospective supplies the ADI corner geometry, grid numbering,
   and boundary types. Confirm any claims about the original numerical
   sequence against the cited 1955 paper before presenting those values as
@@ -218,6 +234,7 @@ Before calling the simulator historically faithful, resolve these points:
 
 Focused tests should check storage-capacity failures, access order, deck
 reversal/sorting, exact pass and card counts, and deterministic checkpoint
-recovery. For numerical checks, compare the four PFI pivots and 45 active ADI
-values to their repository references while separately asserting that the
-simulated workloads only access data through modeled devices.
+recovery. For numerical checks, compare the PFI refinery plan and profit with
+the tableau reference and the 45 active ADI values with the reconstruction,
+while separately asserting that the simulated workloads only access data
+through modeled devices.

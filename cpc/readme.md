@@ -84,9 +84,14 @@ capabilities. It is supplementary reference material and does not revise the
 broader POC.
 
 [`cpc-linear-algebra-proposal.md`](cpc-linear-algebra-proposal.md) scopes an
-initial card- and storage-constrained simulator to the PFI simplex problem
-and the reconstructed nine-by-nine CPC ADI corner-flow heat problem. It is a
-design proposal, not implemented behavior.
+initial card- and storage-constrained simulator to a PFI treatment of
+Symonds's downstream refinery running-plan problem and the reconstructed
+nine-by-nine CPC ADI corner-flow heat problem. It is a design proposal, not
+implemented behavior.
+
+[`cpc-linear-algebra-ux-investigation.md`](cpc-linear-algebra-ux-investigation.md)
+investigates a guided, step-by-step learner experience for the ADI and PFI
+problems.
 
 The POC deliberately excludes low-level hardware timing, a graphical
 plugboard, complete physical card encoding, and claims of exact historical
