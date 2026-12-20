@@ -1,4 +1,4 @@
-"""Shared data and operations for the staged 1968 ALP examples."""
+"""Shared data and operations for the staged PFI examples."""
 
 from __future__ import annotations
 

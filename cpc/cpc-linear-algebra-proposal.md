@@ -5,9 +5,8 @@
 This proposal narrows the first CPC linear-algebra simulator to two concrete,
 small teaching problems:
 
-- The staged 1968 *Advanced Linear-Programming Computing Techniques* product
-  form of the inverse (PFI) simplex example, using its Python port as a
-  numerical reference.
+- The staged product form of the inverse (PFI) simplex example, using its
+  Python port as a numerical reference.
 - The reconstructed CPC heat-flow-around-a-corner ADI example shown in
   Figure 6 of Peaceman's 1990 retrospective.
 
@@ -38,14 +37,14 @@ the current multiply demo.
 | Working storage | Model addressed devices and their capacities, not a single unlimited host-language matrix or a flat pool of interchangeable words. |
 | Card I/O | Promote cards, decks, stackers, readers, and sort/reverse/reload operations to explicit machine objects. |
 | Program control | Restrict workload behavior to configured panel actions and observable selector/branch signals. |
-| Algorithms | Implement the fixed ALP PFI pivot sequence and the reconstructed corner-flow ADI problem; defer general-purpose solvers. |
+| Algorithms | Implement the fixed PFI pivot sequence and the reconstructed corner-flow ADI problem; defer general-purpose solvers. |
 | Operations | Add card/pass counts and explicit operator steps first; make timing and mechanical faults optional, profile-driven layers. |
 
 ## Initial reference problems
 
 | Workload | Reference problem | Scale and known behavior |
 |---|---|---|
-| PFI simplex | [Python stages](../simplex/pfi-1968-alp-python/) and [ALP source notes](../simplex/pfi-1968-alp-octave/readme.md) | Five tableau rows, ten variables, four pivots. The six stages progress from full-tableau updates to eta-tape FTRAN/BTRAN, pricing, and a ratio test. |
+| PFI simplex | [Python stages](../simplex/pfi-python/) and [source notes](../simplex/pfi-octave/readme.md) | Five tableau rows, ten variables, four pivots. The six stages progress from full-tableau updates to eta-tape FTRAN/BTRAN, pricing, and a ratio test. |
 | ADI heat flow | [Corner-flow reconstruction](../adi/corner_flow_reconstruction.py) and [ADI notes](../adi/readme.md#reconstructed-cpc-corner-flow-problem) | A 9×9 lattice including boundary/ghost locations, 45 active points, a maximum eight-point line, temperature 1 on top, temperature 0 on the right, and no-flow boundaries elsewhere. |
 
 The ADI geometry and boundary types come from Figure 6 on page 116 of
@@ -57,7 +56,7 @@ reference—not a transcription of the original printed run.
 ## Proposed architecture
 
 ```text
-       9x9 corner-flow ADI workload     1968 ALP PFI workload
+       9x9 corner-flow ADI workload          PFI workload
            row/column sweeps             four simplex pivots
                     \                              /
                      +---- CPC program signals ---+
@@ -131,9 +130,9 @@ test. The [45-point reconstruction](../adi/corner_flow_reconstruction.py) is
 the initial CPC ADI target. Neither NumPy implementation is the constrained
 execution engine.
 
-### 1968 ALP PFI simplex
+### PFI simplex problem
 
-Use the 1968 ALP example as the fixed input: a five-row tableau with ten
+Use the staged PFI example as the fixed input: a five-row tableau with ten
 variables and four pivots. Represent its original coefficients as an
 immutable input deck. Each pivot appends an eta record (pivot row/value and
 eta entries) to an inverse deck; do not materialize the full basis inverse in
@@ -147,11 +146,11 @@ the simulated workload.
   unresolved and must not be inferred from the mathematics alone.
 - Track the four pivots, eta-deck growth, number of passes, arithmetic work,
   and numerical drift. Keep reinversion and inspection policies out of the
-  initial workload until the ALP source supports them.
+  initial workload until the source supports them.
 
 The current [simplex solver](../simplex/simplex.py) is a dense tableau
-implementation. The [staged Python PFI example](../simplex/pfi-1968-alp-python/)
-is the numerical reference for the selected ALP workload, but its eta tape is
+implementation. The [staged Python PFI example](../simplex/pfi-python/) is
+the numerical reference for the selected workload, but its eta tape is
 represented in memory rather than as a physical card deck.
 
 ## Suggested implementation order
@@ -171,7 +170,7 @@ represented in memory rather than as a physical card deck.
 5. **Implement the corner-flow ADI workload.** Exercise its 9×9 lattice,
    eight-point line limit, no-flow boundaries, row-to-column reordering, and
    convergence check. Compare against the Python reconstruction.
-6. **Implement the ALP PFI workload.** Walk through the four pivots, eta-deck
+6. **Implement the PFI workload.** Walk through the four pivots, eta-deck
    growth, FTRAN/BTRAN order, pricing, and ratio test. Compare each stage with
    the Python port.
 7. **Add operational friction.** Introduce operator time estimates and
@@ -189,9 +188,9 @@ Before calling the simulator historically faithful, resolve these points:
 - The selected ADI figure's longest line is eight points. The separate
   14×14 square-grid run is a different historical case; do not use it to set
   this workload's dimensions or memory claims.
-- The 1968 ALP PFI example provides algorithmic reference outputs, but does
-  not by itself establish the physical RAND card layout or exact CPC
-  operations for this workload.
+- The PFI example provides algorithmic reference outputs, but does not by
+  itself establish the physical RAND card layout or exact CPC operations for
+  this workload.
 - The 1990 retrospective supplies the ADI corner geometry, grid numbering,
   and boundary types. Confirm any claims about the original numerical
   sequence against the cited 1955 paper before presenting those values as

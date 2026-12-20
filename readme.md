@@ -63,14 +63,13 @@ Run the Python model from the repository root:
 .venv/bin/python -m simplex.simplex
 ```
 
-Six [Octave examples](simplex/pfi-1968-alp-octave/) build the Simplex
-algorithm in stages—from updating a full tableau to revised-simplex
-techniques such as pricing, FTRAN, BTRAN, and the ratio test. Run the first
-stage with `octave simplex/pfi-1968-alp-octave/smpl1.m`; replace `smpl1.m`
-with `smpl2.m` through `smpl6.m` to explore the rest. The corresponding
-[Python ports](simplex/pfi-1968-alp-python/) cover the same example. The
-[Simplex guide](simplex/readme.md) and
-[source notes](simplex/pfi-1968-alp-octave/readme.md) provide more detail.
+Six [Octave PFI examples](simplex/pfi-octave/) build the Simplex algorithm
+in stages—from updating a full tableau to revised-simplex techniques such as
+pricing, FTRAN, BTRAN, and the ratio test. Run the first stage with
+`octave simplex/pfi-octave/smpl1.m`; replace `smpl1.m` with `smpl2.m` through
+`smpl6.m` to explore the rest. The corresponding [Python PFI ports](simplex/pfi-python/)
+cover the same example. The [Simplex guide](simplex/readme.md) and
+[PFI source notes](simplex/pfi-octave/readme.md) provide more detail.
 The model comes from the refinery-planning work documented in
 [Symonds's Chapter 3 notes](simplex/1955-symonds-chp3.md).
 

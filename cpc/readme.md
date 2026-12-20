@@ -84,7 +84,7 @@ capabilities. It is supplementary reference material and does not revise the
 broader POC.
 
 [`cpc-linear-algebra-proposal.md`](cpc-linear-algebra-proposal.md) scopes an
-initial card- and storage-constrained simulator to the 1968 ALP PFI example
+initial card- and storage-constrained simulator to the PFI simplex problem
 and the reconstructed nine-by-nine CPC ADI corner-flow heat problem. It is a
 design proposal, not implemented behavior.
 
