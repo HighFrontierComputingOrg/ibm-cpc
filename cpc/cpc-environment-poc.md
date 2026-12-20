@@ -267,8 +267,8 @@ tests/
     test_machine.py
 ```
 
-Keep this separate from `simplex/` and `sor/`: those are numerical examples,
-while `cpc/` would be the machine-model POC.
+Keep this separate from `simplex/` and `docs/sor/`: those are numerical
+examples, while `cpc/` would be the machine-model POC.
 
 ## Test plan
 

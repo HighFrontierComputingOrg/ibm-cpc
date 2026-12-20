@@ -9,10 +9,8 @@ seeing how finite-precision arithmetic affects a calculation.
 The CPC's absence from most retrocomputing environments is surprising given
 its influence. IBM shipped more than 5,000 604 units, while the CPC connected
 the 604 with a 402/407 accounting machine, 521/527 punch, and relay memory
-boxes. The resulting hybrid taught scientific and aerospace computing
-electronic calculation before the IBM 701 or 650 arrived. Yet 604 and CPC
-behavioral environments remain almost absent, despite easily available
-650, 7090, and 1401 environments.
+boxes. The resulting hybrid was important for computational modeling
+and simulation before the IBM 650 and 701 arrived.
 
 Several features make this different from typical stored-program machine
 preservation:
@@ -39,15 +37,22 @@ preservation:
   group, despite a brief but consequential existence in the late 1940s and
   early 1950s.
 
-The projects are related by their historical setting, not by a single
-software application. The Simplex and grid examples are independent
-demonstrations; the CPC environment is a design proposal, not an implemented
-environment. Historical papers, manuals, transcriptions, and scans are kept
-alongside the code so the examples can be compared with their sources. For
-background on the machine, see the [Columbia IBM CPC history
-page](https://www.columbia.edu/cu/computinghistory/cpc.html).
+The repository's main focus is the IBM CPC and the ADI and Simplex problems
+that motivate its proposed linear-algebra simulator. SOR and UTOPIA are
+separate historical-computing studies, grouped under `docs/` as part of the
+1960s/CDC 6600 track; they are not CPC workloads. Historical papers, manuals,
+transcriptions, and scans are kept alongside the code so the examples can be
+compared with their sources. For background on the machine, see the
+[Columbia IBM CPC history page](https://www.columbia.edu/cu/computinghistory/cpc.html).
 
-## Projects
+## Project structure
+
+- `cpc/`, `adi/`, and `simplex/` contain the primary CPC-related environment
+  work and its ADI and Simplex examples.
+- `docs/sor/` and `docs/utopia/` contain separate 1960s/CDC 6600-oriented
+  studies. They are not CPC workloads; see the [docs index](docs/readme.md).
+
+## CPC projects
 
 ### Simplex: planning under constraints
 
@@ -73,54 +78,28 @@ cover the same example. The [Simplex guide](simplex/readme.md) and
 The model comes from the refinery-planning work documented in
 [Symonds's Chapter 3 notes](simplex/1955-symonds-chp3.md).
 
-### SOR and ADI: solving a grid equation
+The CPC proposal targets a PFI version of the Symonds refinery problem. The
+existing staged PFI examples still use a separate widget-production model;
+they are algorithm references, not the refinery workload. See the
+[CPC linear-algebra proposal](cpc/cpc-linear-algebra-proposal.md).
 
-[SOR](sor/sor.py) and [ADI](adi/adi.py) use the same small discrete Laplace
-problem: find interior grid values consistent with fixed boundary values.
-This makes them a useful pair to compare. SOR updates one cell at a time,
-reusing values as it sweeps across the grid, with a relaxation factor
-controlling the update. ADI instead alternates row and column sweeps, solving
-each line implicitly. Both approximate the steady-state solution, but take
-different routes through the underlying linear system.
+### ADI: solving a grid equation for the CPC
 
-Run either example from the repository root:
+The [ADI example](adi/adi.py) solves a small discrete Laplace problem by
+alternating row and column sweeps. The CPC linear-algebra proposal targets the
+separate, reconstructed nine-by-nine corner-flow heat problem related to
+reservoir modeling. These are upstream-oriented examples; the reconstruction
+is not a complete oil-reservoir simulator.
+
+Run the small ADI example from the repository root:
 
 ```sh
-.venv/bin/python sor/sor.py
 .venv/bin/python -m adi.adi
 ```
 
-The [SOR guide](sor/readme.md) explains the grid, relaxation factor, and
-historical worked example. The [ADI guide](adi/readme.md) introduces the
-alternating-direction method and links it to Peaceman's
+The [ADI guide](adi/readme.md) describes both examples and links the
+corner-flow reconstruction to Peaceman's
 [1990 retrospective](adi/1990-peaceman.pdf).
-
-### UTOPIA: satellite range-rate tracking, navigation, and geodesy
-
-The [Utopia examples](utopia/) explore how a satellite's line-of-sight
-range-rate changes its received radio frequency, connecting the Sputnik
-era's satellite tracking work with the later Transit navigation system. The
-examples use synthetic data and simplified models; they are demonstrations
-of the measurement and fitting ideas, not reconstructions of Sputnik 1's
-recorded signal or actual orbit. See the [Utopia guide](utopia/readme.md) for
-the equations, historical background, and sources.
-
-Run either example from the repository root:
-
-```sh
-.venv/bin/python utopia/sputnik1.py
-.venv/bin/python utopia/sputnik2.py
-```
-
-### Numerical examples: precision and stability
-
-The [numerical examples guide](cpc/msc/readme.md) covers two further
-experiments. Repeated complex squaring shows how a tiny difference in the
-starting value becomes visible through repeated arithmetic. Matrix inversion
-and iterative improvement use a Hilbert matrix to make finite-precision
-error—and the effect of refining a computed solution—easier to observe.
-These are standalone numerical examples, not components of the CPC environment
-proposal.
 
 ### CPC environment proof of concept
 
@@ -129,3 +108,55 @@ The [CPC folder](cpc/) contains historical machine manuals and a
 model. The proposal focuses on the CPC's card-driven workflow, decimal
 arithmetic, control panel, and storage. It is not implemented, and does not
 aim to reproduce the complete machine or its timing.
+
+### CPC numerical examples
+
+The [numerical examples guide](cpc/msc/readme.md) covers repeated complex
+squaring and matrix inversion with iterative improvement. These are small
+arithmetic demonstrations associated with the CPC work, not the ADI or PFI
+problem workloads.
+
+## Other historical-computing studies
+
+The projects below are organized under `docs/` as a separate 1960s/CDC 6600
+track. They are independent numerical and historical studies, not part of the
+CPC simulator's scope.
+
+### SOR: successive over-relaxation
+
+[SOR](docs/sor/sor.py) is an iterative method for a small grid equation. It
+shares a teaching problem with the ADI example, making their different
+solution paths easy to compare, but SOR is not one of the proposed CPC
+workloads. Its historical sources include Young and Warlick's 1955 ORDVAC
+paper and the 1967 Forsythe-Moler text; the folder is grouped with the
+repository's CDC 6600-era studies, not presented as a CPC program.
+
+Run it from the repository root:
+
+```sh
+.venv/bin/python docs/sor/sor.py
+```
+
+See the [SOR guide](docs/sor/readme.md) for the numerical example and source
+notes.
+
+### UTOPIA: satellite tracking, navigation, and geodesy
+
+The [UTOPIA examples](docs/utopia/) explore satellite range-rate tracking
+around Sputnik and Transit. They belong to the separate 1960s/CDC 6600
+historical-computing track, not to the CPC work. The examples use modern
+Python and synthetic data; they are not CDC 6600 emulations or
+reconstructions of recorded Sputnik data. The historical notes identify
+UNIVAC and IBM 7094 work, so the CDC 6600 is the organizing context for this
+project grouping, not a claim that those source calculations ran on that
+machine.
+
+Run either example from the repository root:
+
+```sh
+.venv/bin/python docs/utopia/sputnik1.py
+.venv/bin/python docs/utopia/sputnik2.py
+```
+
+The [UTOPIA guide](docs/utopia/readme.md) covers the equations, historical
+background, limitations, and sources.

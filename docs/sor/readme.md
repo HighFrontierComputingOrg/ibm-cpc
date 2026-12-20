@@ -1,5 +1,10 @@
 # SOR Successive Over-Relaxation
 
+This is a standalone numerical-method study, separate from the CPC's ADI and
+PFI workloads. It is grouped under `docs/` with the repository's 1960s/CDC
+6600-era studies. The historical sources below establish the method's
+computing context; they do not claim that this exact example ran on a CDC 6600.
+
 A small example of an iterative method for the harmonic boundary value problem repeatedly sweeps a two-by-three grid of interior values until the grid stops changing, demonstrating iterative convergence on a solution. Though in many senses successive over-relaxation is a very simple approach, it is linear algebra at heart, with Ax=b, an A matrix and a vector of solution variables x. One thing in this case is that there is no time variable involved, the solution is at a point in time. It is a static system without dynamics, nothing is changing in time, and this is helpful as a kind of simplest and most straightforward introduction. It does have a bit of complexity of its own in that it has a tuning parameter, and it is quite sensitive to this tuning parameter. It is easy to see this in action, and this makes it a helpful introductory example for seeing the role of alternate approaches. Historically this was one of the questionable things, there was clear evidence of people questioning, "Okay, SOR is fine, but how do you get this tuning parameter correct?" It can easily be observed that this is an important practical question. If it is done right, it performs well. If done wrong, it is at a disadvantage. 
 
 The extraordinary thing is that it can reach a solution vector x without directly handling the A matrix at all. There are simply no direct operations on the A matrix. It is true that the A matrix enters indirectly and that its structure, nature, and values of course matter, but somewhat indirectly. There are no operations on the rows and columns of A. This is one of the senses in which it is simple linear algebra, in that there are no matrix decompositions. Matrix decomposition does not enter in at all. This is starkly different from both Simplex and ADI, where operations on the A matrix are direct and explicit. Looking at SOR, it becomes evident from the literature that the A matrix does actually come to play more important roles. There is a certain property that David Young identified in the A matrix that is very important for SOR, and there is a certain structure, the so called red-black structure of the A matrix, that also becomes important. In the initial "just get it working" phase, however, these do not enter in. They are just glimmers on the horizon of what is to come, and it is straightforward to reach a SOR solution vector without ever directly dealing with the A matrix.
@@ -26,7 +31,7 @@ stay fixed.
 From the repository root:
 
 ```sh
-.venv/bin/python sor/sor.py
+.venv/bin/python docs/sor/sor.py
 ```
 
 The script compares the grid after each sweep as formatted to three decimal

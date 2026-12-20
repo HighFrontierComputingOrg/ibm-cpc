@@ -50,7 +50,7 @@ strings are not fed back into the calculation.
 Run it from the repository root:
 
 ```sh
-.venv/bin/python docs/algebra.py
+.venv/bin/python cpc/msc/algebra.py
 ```
 
 The calculation uses Python floating-point arithmetic. Displayed digits are
@@ -139,18 +139,15 @@ controls display precision and does not make the calculations more accurate.
 
 ### Run and debug
 
-From the repository root, create the shared Python environment and install
-project dependencies, including debugger support, as described in the
-[top-level setup instructions](../readme.md#python-setup). Then run:
+From the repository root, with the project dependencies installed, run:
 
 ```sh
-.venv/bin/python docs/inverse.py
+.venv/bin/python cpc/msc/inverse.py
 ```
 
-To debug it in VS Code, open `docs/inverse.py`, choose **Python: Debug
-Current File** in the Run and Debug view, and start debugging. The project
-environment must be selected as the Python interpreter; setup and launch
-configuration are described in the [top-level README](../readme.md).
+To debug it in VS Code, open `cpc/msc/inverse.py`, select the project
+environment as the Python interpreter, choose **Python: Debug Current File**
+in the Run and Debug view, and start debugging.
 
 ## Files
 
