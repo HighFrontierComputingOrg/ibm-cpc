@@ -11,12 +11,14 @@ small teaching problems:
   Figure 6 of Peaceman's 1990 retrospective.
 
 The existing [one-card multiplication demo](demo.py) should remain the
-introductory example and a smoke test. The two workloads would be separate
-programs running on a shared CPC execution and card-handling model, not
-general-purpose PFI and reservoir simulators. The PFI data are a book example,
-not a claim to reproduce RAND's original cards or program. The ADI example
-reconstructs the CPC problem's geometry and boundary conditions; its chosen
-initial state and iteration parameter are not presented as original inputs.
+introductory example. Use the Feynman algebra problem as a core iterative
+arithmetic smoke test before running the two main workloads. PFI and ADI would
+be separate programs running on a shared CPC execution and card-handling
+model, not general-purpose PFI and reservoir simulators. The PFI data are a
+book example, not a claim to reproduce RAND's original cards or program. The
+ADI example reconstructs the CPC problem's geometry and boundary conditions;
+its chosen initial state and iteration parameter are not presented as original
+inputs.
 This proposal concerns the CPC configuration described by the 412/418, 605,
 527, and 941 references—not the separate Type 604 and 521 machine in
 [`605-vs-604.md`](605-vs-604.md).
@@ -52,6 +54,16 @@ The ADI geometry and boundary types come from Figure 6 on page 116 of
 describes the CPC calculation. The Python reconstruction supplies its own
 initial guess and ADI parameter, so it is a structural and numerical
 reference—not a transcription of the original printed run.
+
+## Core smoke test: Feynman's algebra problem
+
+Use the existing [Feynman algebra problem](msc/algebra.py) as a core smoke
+test for the simulator's arithmetic and repeated-operation path. It starts
+with a complex value and repeatedly squares it using
+\((x+iy)^2 = (x^2-y^2) + i(2xy)\), printing each intermediate pair. Compare
+the simulator's ordered results with the script's output at the selected
+numeric precision. This is a compact execution check, not a third main
+workload or a requirement to support general complex arithmetic.
 
 ## Proposed architecture
 
@@ -155,9 +167,9 @@ represented in memory rather than as a physical card deck.
 
 ## Suggested implementation order
 
-1. **Keep the present demo stable.** Treat its one-card multiply trace as the
-   smallest working machine example, not as the foundation for algorithm
-   arrays.
+1. **Keep the present demo stable and add the smoke test.** Treat the one-card
+   multiply trace as the introductory example, then use Feynman's algebra
+   problem to check iterative arithmetic before the main workloads.
 2. **Freeze the two reference cases.** Record the Python PFI stage outputs
    and the ADI reconstruction's grid, boundary conditions, and converged
    solution. Preserve the ADI reconstruction caveat.
