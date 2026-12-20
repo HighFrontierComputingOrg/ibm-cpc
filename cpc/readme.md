@@ -1,6 +1,6 @@
 # IBM Card-Programmed Electronic Calculator (CPC)
 
-This folder brings together source material and a proposed proof of concept
+This project brings together source material and a proposed proof of concept
 for exploring the IBM Card-Programmed Electronic Calculator. The CPC
 environment is not implemented yet: the design note describes a possible
 small behavioral model.
@@ -107,6 +107,8 @@ complex squaring and matrix inversion, with a local guide in
 components of the CPC environment.
 
 ## Links
+
+https://www.columbia.edu/cu/computinghistory/cpc.html
 
 https://ed-thelen.org/comp-hist/IBM-604.html 
 
