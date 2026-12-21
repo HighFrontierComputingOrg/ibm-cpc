@@ -99,7 +99,9 @@ Run the small ADI example from the repository root:
 
 The [ADI guide](adi/readme.md) describes both examples and links the
 corner-flow reconstruction to Peaceman's
-[1990 retrospective](adi/1990-peaceman.pdf).
+[1990 retrospective](adi/1990-peaceman.pdf). Its
+[elliptical reservoir investigation](adi/elliptical_reservoir_investigation.md)
+covers the proposed later Figure 8 quarter-domain workload.
 
 ### CPC environment proof of concept
 

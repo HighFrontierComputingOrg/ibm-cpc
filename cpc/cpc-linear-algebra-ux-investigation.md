@@ -82,6 +82,11 @@ question.
 - **Downstream — PFI:** which refinery operations should be run, and at what
   levels, to maximize profit without exceeding crude supplies or product
   limits? Use Symonds's refinery running-plan problem as the application.
+- **Later ADI expansion:** show the elliptical quarter-domain after the
+  corner-flow learner can follow line sweeps. The ellipse adds reflection
+  boundaries, a source stencil, and fictitious exterior points. Keep it
+  clearly separate from a claim that the repository reproduces the 1955
+  table; see [the elliptical reservoir investigation](../adi/elliptical_reservoir_investigation.md).
 
 Show this contrast at the problem-selection screen and revisit it in each
 problem's conclusion. Avoid implying that the reservoir result is an input to

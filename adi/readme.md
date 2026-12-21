@@ -59,6 +59,15 @@ original inputs or a reproduction of the published numerical output. Each
 iteration solves horizontal and vertical tridiagonal line systems until the
 active values converge.
 
+## Elliptical reservoir investigation
+
+The proposed third CPC ADI workload is the elliptical reservoir shown as
+Figure 8 in Peaceman's retrospective: a no-flow ellipse, symmetric source and
+sink wells, and a quarter-system solved with reflection and fictitious
+boundary points. See [the elliptical reservoir investigation](elliptical_reservoir_investigation.md)
+for the evidence status, register-style grid labels, source/symmetry treatment,
+CPC resource implications, and proposed implementation sequence.
+
 From the repository root:
 
 ```sh

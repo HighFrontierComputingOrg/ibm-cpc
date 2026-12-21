@@ -54,7 +54,7 @@ They are separate problems, not a coupled simulation.
 | Workload | Reference problem | Scale and known behavior |
 |---|---|---|
 | PFI simplex | [Symonds refinery model](../simplex/readme.md#simplex-and-refinery-modeling) and [tableau implementation](../simplex/simplex.py) | Five refinery operations, four crude-supply constraints, and four product limits. The existing tableau solver reports about $67,833 weekly profit; the PFI formulation is to be derived and compared against it. |
-| ADI heat flow | [Corner-flow reconstruction](../adi/corner_flow_reconstruction.py) and [ADI notes](../adi/readme.md#reconstructed-cpc-corner-flow-problem) | A 9×9 lattice including boundary/ghost locations, 45 active points, a maximum eight-point line, temperature 1 on top, temperature 0 on the right, and no-flow boundaries elsewhere. |
+| ADI heat flow | [Corner-flow reconstruction](../adi/corner_flow_reconstruction.py), [ADI notes](../adi/readme.md#reconstructed-cpc-corner-flow-problem), and [elliptical reservoir investigation](../adi/elliptical_reservoir_investigation.md) | The first target is a 9×9 lattice with 45 active points and an eight-point maximum line. Figure 8 of the retrospective describes a later elliptical quarter-domain reservoir problem. |
 
 The ADI geometry and boundary types come from Figure 6 on page 116 of
 [Peaceman's 1990 retrospective](../adi/1990-peaceman.pdf#page=11), which
@@ -198,10 +198,15 @@ explanations, but their inputs and outputs are not the refinery reference.
 5. **Implement the corner-flow ADI workload.** Exercise its 9×9 lattice,
    eight-point line limit, no-flow boundaries, row-to-column reordering, and
    convergence check. Compare against the Python reconstruction.
-6. **Implement the PFI workload.** Walk through the refinery pivots, eta-deck
+6. **Investigate and implement the elliptical ADI quarter-domain.** Add the
+   register-labeled grid, symmetry and reflection boundaries, source and
+   fictitious outer-boundary handling, and short-line card sweeps only after
+   the 1955 stencil and Figure 8 layout are verified. Preserve every
+   numerical result as a reconstruction until primary-source values exist.
+7. **Implement the PFI workload.** Walk through the refinery pivots, eta-deck
    growth, FTRAN/BTRAN order, pricing, and ratio test. Compare the final plan
    and profit with the tableau-based refinery solver.
-7. **Add operational friction.** Introduce operator time estimates and
+8. **Add operational friction.** Introduce operator time estimates and
    deterministic, opt-in jams, misordered cards, and checkpoint recovery.
    General reservoir models and arbitrary simplex problems remain later work.
 
